@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/dui-banner.png" alt="DUI" width="100%" />
+<img src="docs/assets/dui-banner.png" alt="DUI" width="100%" />
 
 # DUI
 
@@ -76,4 +76,4 @@ export default function App() {
 
 DUI 的原创代码和文档采用 [CC BY-SA 4.0](LICENSE) 许可。转载时注明出处，分发改编版本时注明修改，并使用相同或兼容的许可。
 
-DOORS 的图标、字体、音效和标识沿用原权利人的使用条款。第三方依赖的许可证随发行包附带，详见 [素材来源](docs/ASSETS.md)。
+DOORS 的图标、字体、音效和标识沿用原权利人的使用条款。第三方依赖的许可证随发行包附带。

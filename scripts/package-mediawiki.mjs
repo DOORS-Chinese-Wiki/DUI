@@ -16,7 +16,6 @@ await cp(join(root, 'mediawiki'), join(out, 'integration'), {
 });
 await cp(join(root, 'mediawiki/standalone.html'), join(out, 'index.html'));
 await cp(join(root, 'docs/MEDIAWIKI.md'), join(out, 'README.md'));
-await cp(join(root, 'docs/ASSETS.md'), join(out, 'ASSETS.md'));
 await cp(join(root, 'LICENSE'), join(out, 'LICENSE'));
 const thirdParty = ['react', 'react-dom', 'scheduler', '@radix-ui/react-slot', '@radix-ui/react-compose-refs', 'clsx',
   '@fontsource-variable/oswald', '@fontsource-variable/rubik', '@fontsource-variable/inconsolata'];

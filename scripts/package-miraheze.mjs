@@ -42,7 +42,6 @@ await Promise.all(sources.map(name => cp(join(root, 'mediawiki/miraheze', name),
 await Promise.all([
   writeFile(join(outputDirectory, 'DUI-runtime.js'), runtime),
   writeFile(join(outputDirectory, 'DUI.css'), css),
-  cp(join(root, 'docs/ASSETS.md'), join(outputDirectory, 'ASSETS.md')),
   cp(join(root, 'LICENSE'), join(outputDirectory, 'LICENSE')),
 ]);
 

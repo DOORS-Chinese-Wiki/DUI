@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/dui-banner.png" alt="DUI" width="100%" />
+<img src="docs/assets/dui-banner.png" alt="DUI" width="100%" />
 
 # DUI
 
@@ -76,4 +76,4 @@ Run `npx playwright install chrome` before the first browser test run. See [GitH
 
 Original code and documentation are licensed under [CC BY-SA 4.0](LICENSE). Attribution is required, and adapted versions must indicate changes and use the same or a compatible license.
 
-DOORS icons, fonts, audio, and logos remain subject to their respective rights holders' terms. Third-party dependency licenses are bundled with release packages. See [Asset Credits](docs/ASSETS.md).
+DOORS icons, fonts, audio, and logos remain subject to their respective rights holders' terms. Third-party dependency licenses are bundled with release packages.
