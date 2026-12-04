@@ -1,23 +1,33 @@
-<h1 align="center"><img src="docs/dui-banner.png" alt="DUI" width="100%"></h1>
+<div align="center">
 
-<p align="center">DOORS 风格的 React 组件库</p>
-<p align="center">
-  <a href="https://doors-chinese-wiki.github.io/DUI/">组件文档</a> ·
-  <a href="https://doors-chinese-wiki.github.io/DUI/#lobby">大厅示例</a> ·
-  <a href="docs/MEDIAWIKI.md">MediaWiki 安装</a> ·
-  <a href="https://doors-chinese-wiki.github.io/DUI/downloads/dui-mediawiki-0.1.2.zip">下载组件包</a>
-</p>
+<img src="docs/dui-banner.png" alt="DUI" width="100%" />
 
-## 本地运行
+# DUI
 
-使用 Node.js 24，在仓库目录执行以下命令。
+**React & MediaWiki UI component library maintained by DOORS Chinese Wiki**
+
+**English** | [简体中文](README_zh-CN.md)
+
+[![License](https://img.shields.io/badge/License-CC%20BY--SA%204.0-B96C00?style=flat-square)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-24-2F1B15?style=flat-square)](#local-development)
+[![MediaWiki](https://img.shields.io/badge/Target-React%20%7C%20MediaWiki-5C3A21?style=flat-square)](#mediawiki-integration)
+
+[Docs](https://doors-chinese-wiki.github.io/DUI/) · [Lobby Demo](https://doors-chinese-wiki.github.io/DUI/#lobby) · [MediaWiki Guide](docs/MEDIAWIKI.md) · [Download Package](https://doors-chinese-wiki.github.io/DUI/downloads/dui-mediawiki-0.1.2.zip)
+
+</div>
+
+<br>
+
+## Local Development
+
+Requires **Node.js 24**:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开终端给出的地址可以查看组件文档。要单独试一个按钮，可以把 `src/App.tsx` 换成下面这段。
+Open the local URL printed in the terminal to browse the component docs. To test a single button, replace `src/App.tsx` with:
 
 ```tsx
 import { Button, Icon } from './components';
@@ -25,45 +35,45 @@ import { Button, Icon } from './components';
 export default function App() {
   return (
     <Button leadingIcon={<Icon name="items" size={20} />}>
-      打开物品栏
+      Open Inventory
     </Button>
   );
 }
 ```
 
-复制组件到自己的 React 项目时，把同目录的 CSS 模块一起复制，并在应用入口导入 `src/styles/global.css`。
+When copying a component into another React project, copy its paired CSS module and import `src/styles/global.css` at your app entry point.
 
-## 接入 MediaWiki
+## MediaWiki Integration
 
-站点装好 DUI 后，把下面这段粘贴到词条源码里，预览时会看到一格打火机物品栏。
+Once DUI is installed on a wiki, paste the snippet below into a page to render a single-slot inventory with a lighter:
 
 ```html
 <div class="dui-widget" data-dui="inventory"
      data-dui-props='{"items":[{"id":"lighter","icon":"lighter","file":"File:Icon lighter2.png"}]}'>
-  物品栏里有一个打火机。
+  There is a lighter in the inventory.
 </div>
 ```
 
-`file` 填本站文件名，`icon` 是找不到文件时用的图标。Miraheze 和自托管站点的安装步骤见 [MediaWiki 安装说明](docs/MEDIAWIKI.md)。
+`file` points to the local wiki filename, and `icon` is the fallback icon if the file is missing. See [MediaWiki Installation Guide](docs/MEDIAWIKI.md) for Miraheze and self-hosted setup steps.
 
-## 开发
+## Scripts
 
-组件在 `src/components/`。文档预览和代码标签读同一份示例。修改示例时编辑 `src/docs/examples/` 里的文件，新增示例时再登记到 `registry.ts`。
+Components live under `src/components/`. Doc previews and code tabs share the same source files in `src/docs/examples/` (register new examples in `registry.ts`).
 
-| 命令 | 用途 |
-| --- | --- |
-| `npm run storybook` | 在 Storybook 中查看组件 |
-| `npm run check` | 运行单元测试，构建文档和 Storybook |
-| `npm run test:e2e` | 运行文档浏览器测试。截图基线使用 Windows Chrome |
-| `npm run test:mediawiki` | 构建并测试 MediaWiki 组件包 |
-| `npm run pack:mediawiki` | 生成 ZIP 和 TGZ，存入 `artifacts/` |
-| `npm run pack:miraheze` | 生成 Developers Wiki 的源码页文件 |
-| `npm run build:pages` | 将文档与组件包构建到 `dist/` |
+| Command | Purpose |
+| :--- | :--- |
+| `npm run storybook` | Preview components in Storybook |
+| `npm run check` | Run unit tests and build docs and Storybook |
+| `npm run test:e2e` | Run browser E2E tests (screenshot baselines use Windows Chrome) |
+| `npm run test:mediawiki` | Build and test the MediaWiki bundle |
+| `npm run pack:mediawiki` | Package ZIP and TGZ archives into `artifacts/` |
+| `npm run pack:miraheze` | Generate source pages for Miraheze Developers Wiki |
+| `npm run build:pages` | Build docs and downloadable packages into `dist/` |
 
-首次运行浏览器测试前，执行 `npx playwright install chrome`。发布配置见 [GitHub Pages 部署说明](docs/PAGES.md)。
+Run `npx playwright install chrome` before the first browser test run. See [GitHub Pages Deployment](docs/PAGES.md) for publishing details.
 
-## 许可
+## License
 
-DUI 的原创代码和文档采用 [CC BY-SA 4.0](LICENSE) 许可。转载时注明出处，分发改编版本时注明修改，并使用相同或兼容的许可。
+Original code and documentation are licensed under [CC BY-SA 4.0](LICENSE). Attribution is required, and adapted versions must indicate changes and use the same or a compatible license.
 
-DOORS 的图标、字体、音效和标识沿用原权利人的使用条款。封面使用了 DOORS 字体的门、背包和奖杯字形。第三方依赖的许可证随发行包附带。[素材来源](docs/ASSETS.md)
+DOORS icons, fonts, audio, and logos remain subject to their respective rights holders' terms. Third-party dependency licenses are bundled with release packages. See [Asset Credits](docs/ASSETS.md).
