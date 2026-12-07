@@ -1,9 +1,198 @@
-.card h3 { font-size: 1.5rem; line-height: 1.25; }
-.locked { border-color: var(--doors-line-subtle); }
-.artwork { width: 5rem; height: 5rem; border-radius: var(--doors-radius-sm); overflow: hidden; }
-.locked .artwork { filter: grayscale(1); opacity: 0.65; }
-.details { flex: 1; min-width: 8rem; }
-.progress { display: block; width: 100%; height: 0.5rem; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; background: var(--doors-surface-deep); accent-color: var(--doors-color-brass); }
-.progress::-webkit-progress-bar { background: var(--doors-surface-deep); }
-.progress::-webkit-progress-value { background: var(--doors-color-brass); }
-.progress::-moz-progress-bar { background: var(--doors-color-brass); }
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  padding-inline-start: 0.25rem;
+  font-family: var(--doors-font-label);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--doors-color-cream);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.locked .eyebrow {
+  color: var(--doors-color-muted);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0.65rem 1.1rem 0.65rem 0.75rem;
+  border-radius: 0.875rem;
+  border: 3px solid var(--doors-color-cream);
+  background: linear-gradient(
+    90deg,
+    rgba(46, 28, 23, 0.96) 0%,
+    rgba(30, 18, 15, 0.93) 68%,
+    rgba(22, 13, 11, 0.9) 100%
+  );
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(247, 221, 190, 0.12);
+  transition:
+    border-color var(--doors-duration-base) var(--doors-ease-out),
+    transform var(--doors-duration-base) var(--doors-ease-out),
+    background var(--doors-duration-base) var(--doors-ease-out);
+}
+
+.locked .banner {
+  border-color: var(--doors-line-subtle);
+  background: linear-gradient(
+    90deg,
+    rgba(31, 19, 16, 0.9) 0%,
+    rgba(20, 12, 10, 0.86) 100%
+  );
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+}
+
+.badgeFrame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--doors-surface-deep);
+  border: 2px solid rgba(247, 221, 190, 0.22);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.55);
+}
+
+.locked .badgeFrame {
+  border-color: rgba(185, 158, 140, 0.18);
+}
+
+.artwork {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.artwork :global(img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.locked .artwork {
+  filter: grayscale(1) brightness(0.75);
+  opacity: 0.6;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--doors-font-label);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  color: var(--doors-color-cream);
+}
+
+.locked .title {
+  color: var(--doors-color-muted);
+}
+
+.subtitle {
+  margin: 0;
+  font-family: var(--doors-font-label);
+  font-size: 0.975rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: rgba(247, 221, 190, 0.86);
+}
+
+.locked .subtitle {
+  color: rgba(185, 158, 140, 0.72);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--doors-font-body);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: rgba(247, 221, 190, 0.72);
+}
+
+.locked .description {
+  color: var(--doors-color-quiet);
+}
+
+.progressBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.35rem;
+}
+
+.progressLabel {
+  font-family: var(--doors-font-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--doors-color-brass);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  display: block;
+  flex: 1;
+  height: 0.42rem;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--doors-surface-deep);
+  accent-color: var(--doors-color-cream);
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--doors-surface-deep);
+}
+
+.progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--doors-color-brass), var(--doors-color-cream));
+  border-radius: 999px;
+}
+
+.progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--doors-color-brass), var(--doors-color-cream));
+  border-radius: 999px;
+}
+
+@media (max-width: 480px) {
+  .banner {
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.65rem;
+  }
+
+  .badgeFrame {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+}

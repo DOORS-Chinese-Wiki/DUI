@@ -4,7 +4,10 @@
   "version": "0.1.2",
   "license": "CC-BY-SA-4.0",
   "description": "DOORS 风格的 React 组件库，支持 MediaWiki 嵌入。",
-  "repository": { "type": "git", "url": "https://github.com/DOORS-Chinese-Wiki/DUI.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DOORS-Chinese-Wiki/DUI.git"
+  },
   "homepage": "https://doors-chinese-wiki.github.io/DUI/",
   "type": "module",
   "scripts": {
@@ -27,6 +30,8 @@
     "@fontsource-variable/inconsolata": "^5.3.0",
     "@fontsource-variable/oswald": "^5.3.0",
     "@fontsource-variable/rubik": "^5.3.0",
+    "@m3e/web": "^2.14.1",
+    "@material-symbols/svg-400": "^0.49.0",
     "@radix-ui/react-slot": "^1.5.0",
     "clsx": "^2.1.1",
     "misans": "^5.0.0",

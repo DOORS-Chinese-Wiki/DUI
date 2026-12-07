@@ -1,1 +1,11 @@
-.example { width: 100%; }
+.example {
+  width: 100%;
+  max-width: 36rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  width: 100%;
+}

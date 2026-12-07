@@ -1,21 +1,20 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { version } from '../../package.json';
 import {
+  AchievementCard,
   Button,
   CurrencyDisplay,
   CurrencyGroup,
-  Divider,
   Icon,
   ItemSlot,
-  Layout,
-  SearchField,
-  Space,
   Switch,
-  Text,
 } from '../components';
 import { examples, type ExampleDefinition } from './examples/registry';
 import { docOrder, docPages, quickStartCode, type DocId, type DocPage } from './catalog';
+import { initDocsM3e } from './m3eIcons';
 import styles from './Documentation.module.css';
+
+initDocsM3e();
 
 const mediaWikiSnippet = `<div class="dui-widget" data-dui="inventory"
   data-dui-props='{"items":[{"id":"lighter","icon":"lighter","file":"File:Icon lighter2.png"}]}'>
@@ -50,15 +49,6 @@ function HighlightedCode({ code }: { code: string }) {
   );
 }
 
-function CopyIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="7" y="7" width="9" height="10" rx="1.5" />
-      <path d="M12 4V3H3v10h1" />
-    </svg>
-  );
-}
-
 export function CodeBlock({
   code,
   label = '示例',
@@ -80,37 +70,33 @@ export function CodeBlock({
       await navigator.clipboard.writeText(code);
       setStatus('已复制');
     } catch {
-      setStatus('复制失败，请手动选择代码');
+      setStatus('复制失败，请手动选中');
     }
   }
 
   return (
-    <Layout maxWidth="full" padding="none" className={styles.codeBlock}>
-      <Space size="xs" align="center" justify="space-between" className={styles.codeToolbar}>
-        <Text as="span" variant="caption" tone="inherit">
-          {filename}
-        </Text>
-        <Space size="xs" align="center" className={styles.copyAction}>
-          <Text as="span" variant="caption" tone="inherit" role="status">
-            {status}
-          </Text>
-          <Button
-            variant="secondary"
-            size="sm"
+    <div className={styles.codeBlock}>
+      <div className={styles.codeToolbar}>
+        <span>{filename}</span>
+        <div className={styles.copyAction}>
+          <span role="status">{status}</span>
+          <button
+            type="button"
+            className={styles.copyBtn}
             onClick={copy}
             aria-label={`复制${label}代码`}
-            leadingIcon={<CopyIcon />}
           >
-            复制
-          </Button>
-        </Space>
-      </Space>
+            <m3e-icon name={status === '已复制' ? 'check' : 'content_copy'} />
+            <span>复制</span>
+          </button>
+        </div>
+      </div>
       <pre tabIndex={0} aria-label={`${label}代码`}>
         <code>
           <HighlightedCode code={code} />
         </code>
       </pre>
-    </Layout>
+    </div>
   );
 }
 
@@ -139,15 +125,15 @@ function ImportBar({ code, label }: { code: string; label: string }) {
           <HighlightedCode code={code} />
         </code>
       </pre>
-      <Button
-        variant="plain"
-        size="sm"
-        className={styles.importCopy}
+      <button
+        type="button"
+        className={styles.copyBtn}
         onClick={copyImport}
         aria-label={`复制${label}导入语句`}
       >
-        {copied ? '已复制' : '复制导入'}
-      </Button>
+        <m3e-icon name={copied ? 'check' : 'content_copy'} />
+        <span>{copied ? '已复制' : '复制导入'}</span>
+      </button>
     </div>
   );
 }
@@ -158,19 +144,17 @@ function ExampleFiles({ definition, label }: { definition: ExampleDefinition; la
   const file = definition.files[selected];
 
   return (
-    <Layout maxWidth="full" padding="none" className={styles.sourceViewer}>
-      <Space
-        size="xs"
-        align="center"
+    <div className={styles.sourceViewer}>
+      <div
         className={styles.sourceFiles}
         role="tablist"
         aria-label={label + '源文件'}
       >
         {definition.files.map((source, index) => (
-          <Button
+          <button
             key={source.path}
-            size="sm"
-            variant={selected === index ? 'primary' : 'plain'}
+            type="button"
+            className={styles.tabBtn}
             role="tab"
             id={uid + '-file-' + index}
             aria-controls={uid + '-source-panel'}
@@ -194,12 +178,10 @@ function ExampleFiles({ definition, label }: { definition: ExampleDefinition; la
             }}
           >
             {source.filename}
-          </Button>
+          </button>
         ))}
-      </Space>
-      <Layout
-        maxWidth="full"
-        padding="none"
+      </div>
+      <div
         role="tabpanel"
         id={uid + '-source-panel'}
         aria-labelledby={uid + '-file-' + selected}
@@ -210,8 +192,8 @@ function ExampleFiles({ definition, label }: { definition: ExampleDefinition; la
           filename={file.filename}
           label={file.language === 'css' ? label + '样式' : label}
         />
-      </Layout>
-    </Layout>
+      </div>
+    </div>
   );
 }
 
@@ -223,14 +205,14 @@ function Example({ id, page }: { id: DocId; page: DocPage }) {
   const Preview = definition.Component;
 
   return (
-    <Layout maxWidth="full" padding="none" className={styles.example} id={`${id}-examples`}>
-      <Space size="md" align="center" justify="space-between" className={styles.exampleToolbar}>
-        <Space size="xs" align="center" role="tablist" aria-label={`${page.title}示例`} className={styles.tabs}>
+    <div className={styles.example} id={`${id}-examples`}>
+      <div className={styles.exampleToolbar}>
+        <div role="tablist" aria-label={`${page.title}示例`} className={styles.tabGroup}>
           {modes.map((value, index) => (
-            <Button
+            <button
               key={value}
-              size="sm"
-              variant={mode === value ? 'primary' : 'plain'}
+              type="button"
+              className={styles.tabBtn}
               role="tab"
               id={`${uid}-${value}-tab`}
               aria-controls={`${uid}-${value}-panel`}
@@ -247,15 +229,14 @@ function Example({ id, page }: { id: DocId; page: DocPage }) {
                   [next].focus();
               }}
             >
-              {value === 'preview' ? '预览' : '代码'}
-            </Button>
+              <m3e-icon name={value === 'preview' ? 'visibility' : 'code'} />
+              <span>{value === 'preview' ? '预览' : '代码'}</span>
+            </button>
           ))}
-        </Space>
+        </div>
         <span className={styles.exampleMeta}>{page.component}</span>
-      </Space>
-      <Layout
-        maxWidth="full"
-        padding="none"
+      </div>
+      <div
         className={styles.preview}
         data-example={id}
         role="tabpanel"
@@ -265,80 +246,66 @@ function Example({ id, page }: { id: DocId; page: DocPage }) {
         hidden={mode !== 'preview'}
       >
         <Preview />
-      </Layout>
-      <Layout
-        maxWidth="full"
-        padding="none"
+      </div>
+      <div
         role="tabpanel"
         id={`${uid}-code-panel`}
         aria-labelledby={`${uid}-code-tab`}
         hidden={mode !== 'code'}
       >
         {mode === 'code' ? <ExampleFiles definition={definition} label={page.title} /> : null}
-      </Layout>
-    </Layout>
+      </div>
+    </div>
   );
 }
 
 export function DocumentationSection({ id }: { id: DocId }) {
   const page: DocPage = docPages[id];
   return (
-    <Layout
-      as="section"
-      maxWidth="full"
-      padding="none"
+    <section
       id={id}
       data-doc-section
       className={styles.docSection}
       aria-label={page.title}
     >
-      <Divider className={styles.sectionDivider} />
+      <m3e-divider className={styles.sectionDivider} />
       <div className={styles.sectionHeader}>
         <span className={styles.groupBadge}>{page.group}</span>
-        <Text as="h2" variant="h2" tone="inherit" id={`${id}-title`}>
-          <span>{page.title}</span>
+        <div className={styles.sectionTitleRow}>
+          <m3e-heading variant="headline" size="medium" level={2} emphasized="" id={`${id}-title`}>
+            {page.title}
+          </m3e-heading>
           {page.component !== page.title && id !== 'settings' ? (
             <code className={styles.componentName}>{page.component}</code>
           ) : null}
           <a href={`#${id}`} aria-label={`链接到${page.title}`} className={styles.anchor}>
             #
           </a>
-        </Text>
+        </div>
       </div>
-      <Text as="p" variant="body" tone="inherit" className={styles.description}>
-        {page.description}
-      </Text>
+      <p className={styles.description}>{page.description}</p>
 
       <div className={styles.usageBlock} id={`${id}-usage`}>
-        <Text as="h3" variant="h3" tone="inherit" className={styles.subheading}>
-          导入与用法
-        </Text>
+        <h3 className={styles.subheading}>引入方式</h3>
         <ImportBar code={page.imports} label={page.title} />
         {page.note ? (
-          <p className={styles.noteCallout}>{page.note}</p>
+          <m3e-callout variant="info" shape="rounded" className={styles.noteCallout}>
+            <m3e-icon slot="icon" name="info" />
+            {page.note}
+          </m3e-callout>
         ) : null}
       </div>
 
-      <Text as="h3" variant="h3" tone="inherit" className={styles.subheading}>
-        交互示例
-      </Text>
+      <h3 className={styles.subheading}>交互演示</h3>
       <Example id={id} page={page} />
 
       {page.api.length > 0 ? (
-        <Layout maxWidth="full" padding="none" id={`${id}-api`} className={styles.apiSection}>
-          <Text as="h3" variant="h3" tone="inherit">
-            API 参数
-          </Text>
+        <div id={`${id}-api`} className={styles.apiSection}>
+          <h3 className={styles.subheading}>参数说明</h3>
           {page.api.map(api => (
-            <Layout maxWidth="full" padding="none" key={api.component} className={styles.apiGroup}>
-              {page.api.length > 1 ? (
-                <Text as="h4" variant="h3" tone="inherit">
-                  {api.component}
-                </Text>
-              ) : null}
-              <Layout
-                maxWidth="full"
-                padding="none"
+            <div key={api.component} className={styles.apiGroup}>
+              {page.api.length > 1 ? <h4 className={styles.apiGroupTitle}>{api.component}</h4> : null}
+              <div
                 className={styles.tableScroll}
                 tabIndex={0}
                 role="region"
@@ -346,7 +313,7 @@ export function DocumentationSection({ id }: { id: DocId }) {
               >
                 <table>
                   <caption className="sr-only">
-                    {page.title}：{api.component} API 参数
+                    {page.title}：{api.component} 参数说明
                   </caption>
                   <thead>
                     <tr>
@@ -360,31 +327,25 @@ export function DocumentationSection({ id }: { id: DocId }) {
                     {api.props.map(prop => (
                       <tr key={prop.name}>
                         <th scope="row">
-                          <Text as="code" variant="code" tone="inherit">
-                            {prop.name}
-                          </Text>
+                          <code>{prop.name}</code>
                         </th>
                         <td>
-                          <Text as="code" variant="code" tone="inherit">
-                            {prop.type}
-                          </Text>
+                          <code>{prop.type}</code>
                         </td>
                         <td>
-                          <Text as="code" variant="code" tone="inherit">
-                            {prop.defaultValue}
-                          </Text>
+                          <code>{prop.defaultValue}</code>
                         </td>
                         <td>{prop.description}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-              </Layout>
-            </Layout>
+              </div>
+            </div>
           ))}
-        </Layout>
+        </div>
       ) : null}
-    </Layout>
+    </section>
   );
 }
 
@@ -393,12 +354,15 @@ function HeroLivePreview() {
   const [tipsOn, setTipsOn] = useState(true);
 
   return (
-    <div className={styles.heroShowcase} aria-label="组件实时预览">
-      <div className={styles.heroShowcaseHeader}>
-        <span className={styles.heroShowcaseDot} aria-hidden="true" />
-        <span className={styles.heroShowcaseTitle}>LIVE PREVIEW</span>
-      </div>
-      <div className={styles.heroShowcaseBody}>
+    <m3e-card variant="elevated" className={styles.heroShowcaseCard} aria-label="组件实时预览">
+      <div className={styles.heroShowcaseInner}>
+        <div className={styles.heroShowcaseHeader}>
+          <span>
+            <span className={styles.heroShowcaseDot} aria-hidden="true" />
+            LIVE PREVIEW
+          </span>
+          <span>DOORS UI</span>
+        </div>
         <div className={styles.heroRow}>
           <CurrencyGroup>
             <CurrencyDisplay kind="knobs" value={1280} size="sm" />
@@ -423,6 +387,12 @@ function HeroLivePreview() {
             onClick={() => setSelectedSlot('key')}
           />
         </div>
+        <AchievementCard
+          achievement="welcome"
+          unlocked
+          subtitle="Welcome to the Hotel!"
+          description="首次进入游戏并推开第一扇门。"
+        />
         <div className={styles.heroRow}>
           <Switch
             label="交互提示"
@@ -430,17 +400,12 @@ function HeroLivePreview() {
             onCheckedChange={setTipsOn}
             size="sm"
           />
-        </div>
-        <div className={styles.heroRow}>
           <Button size="sm" leadingIcon={<Icon name="items" size={16} />}>
             打开物品栏
           </Button>
-          <Button size="sm" variant="secondary" asChild>
-            <a href="#lobby">大厅示例</a>
-          </Button>
         </div>
       </div>
-    </div>
+    </m3e-card>
   );
 }
 
@@ -453,10 +418,7 @@ export function DocumentationIntro() {
       : docOrder.filter(id => docPages[id].group === activeGroup);
 
   return (
-    <Layout
-      as="section"
-      maxWidth="full"
-      padding="none"
+    <section
       id="overview"
       data-doc-section
       className={styles.introduction}
@@ -464,41 +426,46 @@ export function DocumentationIntro() {
     >
       <div className={styles.hero}>
         <div className={styles.heroCopy}>
-          <div className={styles.versionTag}>
+          <div className={styles.versionPill}>
             <span>v{version}</span>
             <span aria-hidden="true">·</span>
-            <span>React 19 &amp; MediaWiki</span>
+            <span>React 19 / MediaWiki</span>
           </div>
-          <Text as="h1" variant="h1" tone="inherit" id="overview-title" className={styles.heroTitle}>
+          <h1 id="overview-title" className={styles.heroTitle}>
             DUI
-          </Text>
-          <Text as="p" variant="body" tone="inherit" className={styles.introLead}>
-            由 DOORS 中文维基维护的 React 与 MediaWiki 组件库，支持直接在 React 项目或维基词条中调用。
-          </Text>
-          <Space size="sm" align="center" wrap className={styles.introLinks}>
-            <Button asChild>
-              <a href="#quick-start">快速开始</a>
-            </Button>
-            <Button asChild variant="secondary">
-              <a href="#catalog">组件一览</a>
-            </Button>
-            <Button asChild variant="plain">
-              <a href={`${import.meta.env.BASE_URL}downloads/dui-mediawiki-${version}.zip`}>
-                下载 Wiki 包
-              </a>
-            </Button>
-          </Space>
+          </h1>
+          <p className={styles.introLead}>
+            DOORS 中文维基自用的界面组件库，把游戏里的面板、物品栏、商店与成就样式封装成 React 组件，也打包成可直接嵌进维基词条的挂件。
+          </p>
+          <div className={styles.introLinks}>
+            <m3e-button variant="filled" shape="rounded" href="#quick-start">
+              <m3e-icon slot="icon" name="terminal" />
+              开始使用
+            </m3e-button>
+            <m3e-button variant="tonal" shape="rounded" href="#catalog">
+              <m3e-icon slot="icon" name="widgets" />
+              浏览组件
+            </m3e-button>
+            <m3e-button
+              variant="outlined"
+              shape="rounded"
+              href={`${import.meta.env.BASE_URL}downloads/dui-mediawiki-${version}.zip`}
+            >
+              <m3e-icon slot="icon" name="download" />
+              下载 Wiki 包
+            </m3e-button>
+          </div>
           <dl className={styles.heroStats}>
             <div>
-              <dt>组件模块</dt>
-              <dd>{docOrder.length}</dd>
+              <dt>组件数量</dt>
+              <dd>{docOrder.length} 组</dd>
             </div>
             <div>
-              <dt>运行目标</dt>
+              <dt>支持环境</dt>
               <dd>React / MediaWiki</dd>
             </div>
             <div>
-              <dt>开源协议</dt>
+              <dt>协议</dt>
               <dd>CC BY-SA 4.0</dd>
             </div>
           </dl>
@@ -507,64 +474,74 @@ export function DocumentationIntro() {
       </div>
 
       <div className={styles.onboardingGrid}>
-        <Layout maxWidth="full" padding="none" id="quick-start" className={styles.quickStart}>
-          <div className={styles.cardHeading}>
-            <span className={styles.cardStep}>01</span>
-            <Text as="h2" variant="h2" tone="inherit">
-              在 React 中使用
-            </Text>
+        <m3e-card variant="outlined" id="quick-start" className={styles.stepCard}>
+          <div className={styles.stepCardInner}>
+            <div className={styles.cardHeading}>
+              <span className={styles.cardStep}>01</span>
+              <m3e-heading variant="title" size="large" level={2} emphasized="">
+                React 项目里直接用
+              </m3e-heading>
+            </div>
+            <p className={styles.cardLead}>
+              在仓库根目录执行 <code>npm ci</code> 后跑 <code>npm run dev</code>，全局样式已由入口自动加载，直接引入组件即可。
+            </p>
+            <CodeBlock code={quickStartCode} label="快速开始" filename="src/App.tsx" />
+            <div className={styles.quickPreview}>
+              <Button leadingIcon={<Icon name="items" size={20} />}>打开物品栏</Button>
+            </div>
           </div>
-          <Text as="p" variant="body" tone="inherit" className={styles.cardLead}>
-            在仓库目录运行 <code>npm ci</code> 和 <code>npm run dev</code>，入口已加载主题样式，在 <code>src/App.tsx</code> 中直接导入组件即可。
-          </Text>
-          <CodeBlock code={quickStartCode} label="快速开始" filename="src/App.tsx" />
-          <Space size="lg" align="center" className={styles.quickPreview}>
-            <Button leadingIcon={<Icon name="items" size={20} />}>打开物品栏</Button>
-          </Space>
-        </Layout>
+        </m3e-card>
 
-        <Layout maxWidth="full" padding="none" className={styles.quickStart} id="conventions">
-          <div className={styles.cardHeading}>
-            <span className={styles.cardStep}>02</span>
-            <Text as="h2" variant="h2" tone="inherit">
-              接入 MediaWiki
-            </Text>
+        <m3e-card variant="outlined" id="conventions" className={styles.stepCard}>
+          <div className={styles.stepCardInner}>
+            <div className={styles.cardHeading}>
+              <span className={styles.cardStep}>02</span>
+              <m3e-heading variant="title" size="large" level={2} emphasized="">
+                嵌进 MediaWiki 词条
+              </m3e-heading>
+            </div>
+            <p className={styles.cardLead}>
+              站点引入 <code>dui.js</code> 和 <code>dui.css</code> 后，在词条里写上 <code>data-dui</code> 和 JSON 参数就能直接渲染挂件。
+            </p>
+            <CodeBlock code={mediaWikiSnippet} label="MediaWiki 词条" filename="example.wikitext" />
+            <div className={styles.mediawikiActions}>
+              <m3e-button
+                variant="tonal"
+                size="small"
+                shape="rounded"
+                href="https://github.com/DOORS-Chinese-Wiki/DUI/blob/main/docs/MEDIAWIKI.md"
+              >
+                <m3e-icon slot="icon" name="menu_book" />
+                安装文档
+              </m3e-button>
+              <m3e-button
+                variant="text"
+                size="small"
+                href={`${import.meta.env.BASE_URL}downloads/dui-mediawiki-${version}.zip`}
+              >
+                <m3e-icon slot="icon" name="download" />
+                下载 v{version} 包
+              </m3e-button>
+            </div>
           </div>
-          <Text as="p" variant="body" tone="inherit" className={styles.cardLead}>
-            站点加载 <code>dui.js</code> 和 <code>dui.css</code> 后，在词条中用 <code>data-dui</code> 指定组件并用 JSON 传参。
-          </Text>
-          <CodeBlock code={mediaWikiSnippet} label="MediaWiki 词条" filename="example.wikitext" />
-          <Space size="sm" wrap className={styles.mediawikiActions}>
-            <Button asChild variant="secondary" size="sm">
-              <a href="https://github.com/DOORS-Chinese-Wiki/DUI/blob/main/docs/MEDIAWIKI.md">
-                安装说明
-              </a>
-            </Button>
-            <Button asChild variant="plain" size="sm">
-              <a href={`${import.meta.env.BASE_URL}downloads/dui-mediawiki-${version}.zip`}>
-                下载 Wiki 组件包 (v{version})
-              </a>
-            </Button>
-          </Space>
-        </Layout>
+        </m3e-card>
       </div>
 
       <div id="catalog" className={styles.catalogBlock}>
         <div className={styles.catalogHeader}>
-          <Text as="h2" variant="h2" tone="inherit">
-            组件一览
-          </Text>
+          <m3e-heading variant="headline" size="small" level={2} emphasized="">
+            组件索引
+          </m3e-heading>
           <div className={styles.catalogFilters} role="group" aria-label="按分组筛选组件">
             {allGroups.map(group => (
-              <Button
+              <m3e-filter-chip
                 key={group}
-                size="sm"
-                variant={activeGroup === group ? 'primary' : 'plain'}
-                aria-pressed={activeGroup === group}
+                value={group}
+                selected={activeGroup === group ? '' : undefined}
                 onClick={() => setActiveGroup(group)}
               >
                 {group}
-              </Button>
+              </m3e-filter-chip>
             ))}
           </div>
         </div>
@@ -583,7 +560,7 @@ export function DocumentationIntro() {
           })}
         </div>
       </div>
-    </Layout>
+    </section>
   );
 }
 
@@ -653,146 +630,168 @@ export function DocumentationShell({
   }
 
   return (
-    <Layout maxWidth="full" padding="none" className={styles.site}>
-      <a className={styles.skipLink} href="#main-content">
-        跳到主要内容
-      </a>
-      <header className={styles.header}>
-        <Layout maxWidth="full" padding="none" className={styles.headerInner}>
-          <a className={styles.brand} href="#overview" aria-label="DUI 文档首页">
+    <m3e-theme
+      color="#D0AE82"
+      variant="expressive"
+      scheme="dark"
+      motion="expressive"
+      className={styles.m3eTheme}
+    >
+      <div className={styles.site}>
+        <a className={styles.skipLink} href="#main-content">
+          跳到正文
+        </a>
+
+        <m3e-app-bar size="small" className={styles.topBar}>
+          <a slot="title" className={styles.brand} href="#overview" aria-label="DUI 文档首页">
+            <span className={styles.brandEmblem} aria-hidden="true">
+              <m3e-shape name="soft-burst" />
+              <m3e-icon name="widgets" />
+            </span>
             <span>DUI</span>
             <span className={styles.brandVersion}>v{version}</span>
           </a>
-          <nav className={styles.topNav} aria-label="站点导航">
-            <Button asChild variant="plain" size="sm">
-              <a href="#catalog">组件一览</a>
-            </Button>
-            <Button asChild variant="plain" size="sm">
-              <a href="#conventions">MediaWiki</a>
-            </Button>
-            <Button asChild variant="plain" size="sm">
-              <a href="https://github.com/DOORS-Chinese-Wiki/DUI">GitHub</a>
-            </Button>
-          </nav>
-          <SearchField
-            ref={searchRef}
-            className={styles.searchBox}
-            aria-label="搜索组件文档"
-            placeholder="搜索组件…"
-            value={query}
-            aria-keyshortcuts="/ Control+k Meta+k"
-            title="按 /、Ctrl+K 或 ⌘K 搜索组件文档"
-            onChange={event => {
-              setQuery(event.target.value);
-              setMenuOpen(Boolean(event.target.value));
-            }}
-            onKeyDown={event => {
-              if (event.key === 'Enter' && entries[0]) {
-                const id = entries[0];
-                window.location.hash = id;
-                select(id);
-                searchRef.current?.blur();
-              }
-            }}
-          />
-          <Space size="xs" align="center" className={styles.headerActions}>
-            {actions}
-          </Space>
-          <Button
-            className={styles.menuToggle}
-            variant="secondary"
-            size="sm"
-            iconOnly
-            aria-label={menuOpen ? '关闭文档导航' : '打开文档导航'}
-            aria-expanded={menuOpen}
-            aria-controls="docs-sidebar"
-            onClick={() => setMenuOpen(open => !open)}
-          >
-            {menuOpen ? <Icon name="close" size={16} /> : <span aria-hidden="true">☰</span>}
-          </Button>
-        </Layout>
-      </header>
 
-      <div className={styles.frame}>
-        <aside className={styles.sidebar} id="docs-sidebar" data-open={menuOpen}>
-          <nav aria-label="组件文档导航" className={styles.sidebarNav}>
-            {!needle ? (
-              <div className={styles.navGroup}>
-                <Text as="h2" variant="body" tone="inherit">
-                  入门
-                </Text>
-                <a href="#quick-start" onClick={() => select('overview')}>
-                  React 快速开始
-                </a>
-                <a href="#conventions" onClick={() => select('overview')}>
-                  接入 MediaWiki
-                </a>
-                <a href="#catalog" onClick={() => select('overview')}>
-                  组件一览
-                </a>
-              </div>
-            ) : null}
-            {groups.map(group => (
-              <div className={styles.navGroup} key={group}>
-                <Text as="h2" variant="body" tone="inherit">
-                  {group}
-                </Text>
-                {entries
-                  .filter(id => docPages[id].group === group)
-                  .map(id => (
-                    <a
-                      key={id}
-                      href={`#${id}`}
-                      onClick={() => select(id)}
-                      aria-current={active === id ? 'location' : undefined}
-                    >
-                      {docPages[id].title}
-                    </a>
-                  ))}
-              </div>
-            ))}
-            {entries.length === 0 ? (
-              <Text as="p" variant="body" tone="inherit" role="status" className={styles.emptySearch}>
-                没有匹配的组件。
-              </Text>
-            ) : null}
-          </nav>
-        </aside>
+          <div slot="trailing" className={styles.barTrailing}>
+            <nav className={styles.topNav} aria-label="站点导航">
+              <m3e-button variant="text" size="small" href="#catalog">
+                组件索引
+              </m3e-button>
+              <m3e-button variant="text" size="small" href="#conventions">
+                MediaWiki
+              </m3e-button>
+              <m3e-button
+                variant="text"
+                size="small"
+                href="https://github.com/DOORS-Chinese-Wiki/DUI"
+              >
+                GitHub
+                <m3e-icon slot="trailing-icon" name="open_in_new" />
+              </m3e-button>
+            </nav>
 
-        <Layout as="main" maxWidth="full" padding="none" className={styles.main} id="main-content">
-          {children}
-          <footer className={styles.footer}>
-            <div className={styles.footerLinks}>
-              <a href="https://github.com/DOORS-Chinese-Wiki/DUI">GitHub</a>
-              <a href="https://github.com/DOORS-Chinese-Wiki/DUI/blob/main/docs/MEDIAWIKI.md">
-                MediaWiki 安装说明
-              </a>
-              <a href="https://github.com/DOORS-Chinese-Wiki/DUI/blob/main/LICENSE">开源许可</a>
+            <div className={styles.searchShell}>
+              <m3e-icon name="search" aria-hidden="true" />
+              <input
+                ref={searchRef}
+                type="search"
+                className={styles.searchInput}
+                aria-label="搜索组件文档"
+                placeholder="搜索组件…"
+                value={query}
+                aria-keyshortcuts="/ Control+k Meta+k"
+                title="按 /、Ctrl+K 或 ⌘K 搜索"
+                onChange={event => {
+                  setQuery(event.target.value);
+                  setMenuOpen(Boolean(event.target.value));
+                }}
+                onKeyDown={event => {
+                  if (event.key === 'Enter' && entries[0]) {
+                    const id = entries[0];
+                    window.location.hash = id;
+                    select(id);
+                    searchRef.current?.blur();
+                  }
+                }}
+              />
+              <kbd className={styles.searchKbd}>/</kbd>
             </div>
-            <a href="#overview" className={styles.backToTop}>
-              回到顶部 ↑
-            </a>
-          </footer>
-        </Layout>
 
-        <aside className={styles.toc} aria-label="本节目录">
-          <p className={styles.tocTitle}>本节目录</p>
-          {active === 'overview' || !currentPage ? (
-            <nav aria-label="本节锚点">
-              <a href="#quick-start">在 React 中使用</a>
-              <a href="#conventions">接入 MediaWiki</a>
-              <a href="#catalog">组件一览</a>
+            <div className={styles.headerActions}>{actions}</div>
+
+            <button
+              type="button"
+              className={styles.menuToggle}
+              aria-label={menuOpen ? '关闭文档导航' : '打开文档导航'}
+              aria-expanded={menuOpen}
+              aria-controls="docs-sidebar"
+              onClick={() => setMenuOpen(open => !open)}
+            >
+              <m3e-icon name={menuOpen ? 'close' : 'menu'} />
+            </button>
+          </div>
+        </m3e-app-bar>
+
+        <div className={styles.frame}>
+          <aside className={styles.sidebar} id="docs-sidebar" data-open={menuOpen}>
+            <nav aria-label="组件文档导航" className={styles.sidebarNav}>
+              {!needle ? (
+                <div className={styles.navGroup}>
+                  <h2 className={styles.navGroupTitle}>入门</h2>
+                  <a href="#quick-start" onClick={() => select('overview')}>
+                    React 引入
+                  </a>
+                  <a href="#conventions" onClick={() => select('overview')}>
+                    MediaWiki 挂件
+                  </a>
+                  <a href="#catalog" onClick={() => select('overview')}>
+                    组件索引
+                  </a>
+                </div>
+              ) : null}
+              {groups.map(group => (
+                <div className={styles.navGroup} key={group}>
+                  <h2 className={styles.navGroupTitle}>{group}</h2>
+                  {entries
+                    .filter(id => docPages[id].group === group)
+                    .map(id => (
+                      <a
+                        key={id}
+                        href={`#${id}`}
+                        onClick={() => select(id)}
+                        aria-current={active === id ? 'location' : undefined}
+                      >
+                        {docPages[id].title}
+                      </a>
+                    ))}
+                </div>
+              ))}
+              {entries.length === 0 ? (
+                <p role="status" className={styles.emptySearch}>
+                  没有匹配的组件。
+                </p>
+              ) : null}
             </nav>
-          ) : (
-            <nav aria-label="本节锚点">
-              <a href={`#${active}`}>{currentPage.title}</a>
-              <a href={`#${active}-usage`}>导入与用法</a>
-              <a href={`#${active}-examples`}>交互示例</a>
-              {currentPage.api.length > 0 ? <a href={`#${active}-api`}>API 参数</a> : null}
-            </nav>
-          )}
-        </aside>
+          </aside>
+
+          <main className={styles.main} id="main-content">
+            {children}
+            <footer className={styles.footer}>
+              <div className={styles.footerLinks}>
+                <a href="https://github.com/DOORS-Chinese-Wiki/DUI">GitHub 仓库</a>
+                <a href="https://github.com/DOORS-Chinese-Wiki/DUI/blob/main/docs/MEDIAWIKI.md">
+                  MediaWiki 安装说明
+                </a>
+                <a href="https://github.com/DOORS-Chinese-Wiki/DUI/blob/main/LICENSE">
+                  CC BY-SA 4.0 许可
+                </a>
+              </div>
+              <a href="#overview" className={styles.backToTop}>
+                <m3e-icon name="arrow_upward" />
+                回到顶部
+              </a>
+            </footer>
+          </main>
+
+          <aside className={styles.toc} aria-label="本节目录">
+            <p className={styles.tocTitle}>本节目录</p>
+            {active === 'overview' || !currentPage ? (
+              <nav aria-label="本节锚点">
+                <a href="#quick-start">React 引入</a>
+                <a href="#conventions">MediaWiki 挂件</a>
+                <a href="#catalog">组件索引</a>
+              </nav>
+            ) : (
+              <nav aria-label="本节锚点">
+                <a href={`#${active}`}>{currentPage.title}</a>
+                <a href={`#${active}-usage`}>引入方式</a>
+                <a href={`#${active}-examples`}>交互演示</a>
+                {currentPage.api.length > 0 ? <a href={`#${active}-api`}>参数说明</a> : null}
+              </nav>
+            )}
+          </aside>
+        </div>
       </div>
-    </Layout>
+    </m3e-theme>
   );
 }

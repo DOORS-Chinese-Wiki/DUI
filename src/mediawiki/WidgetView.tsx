@@ -141,7 +141,7 @@ export function WidgetView({ node, host, emit }: ViewProps) {
         onPurchase={() => { setOwned(true); action('purchase', a.item); }} />;
     }
     case 'achievement': {
-      const a = read(p, { achievement, title: text, description: text, unlocked: boolean, progress: number, max: number });
+      const a = read(p, { achievement, title: text, subtitle: text, description: text, eyebrow: text, unlocked: boolean, progress: number, max: number });
       return <AchievementCard {...a} achievement={required(a.achievement, 'achievement')} />;
     }
     case 'dialog': {
